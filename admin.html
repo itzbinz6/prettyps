@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | Prettyp's Crochet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&family=Alex+Brush&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5EDE1; --bg-secondary:#EEE3D2; --surface:#FFFFFF;
+  --text-primary:#1D1815; --text-secondary:#5C5148; --text-tertiary:#8A7E72;
+  --border:rgba(29,24,21,0.12); --border-strong:rgba(29,24,21,0.25);
+  --accent:#B8863C; --accent-soft:rgba(184,134,60,0.15);
+  --ok:#2F7A4B; --bad:#B3392F;
+}
+[data-theme="dark"]{
+  --bg:#0A0A0A; --bg-secondary:#141110; --surface:#1D1815;
+  --text-primary:#F5EDE1; --text-secondary:#B8ACA0; --text-tertiary:#8A7E72;
+  --border:rgba(245,237,225,0.1); --border-strong:rgba(245,237,225,0.2);
+  --accent:#D4A048; --accent-soft:rgba(212,160,72,0.15);
+  --ok:#5DBB82; --bad:#E5675C;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text-primary);font-family:'Manrope',sans-serif;line-height:1.5;min-height:100vh;}
+h1,h2{font-family:'Fraunces',serif;font-weight:500;line-height:1.2;}
+p{color:var(--text-secondary);}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px 80px;}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 0;border-bottom:1px solid var(--border);margin-bottom:24px;}
+.logo{font-family:'Alex Brush',cursive;font-size:1.6rem;color:var(--accent);line-height:1;}
+.logo small{display:block;font-family:'Manrope',sans-serif;font-size:0.7rem;color:var(--text-tertiary);margin-top:4px;}
+.hidden{display:none !important;}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid transparent;font:700 0.92rem 'Manrope',sans-serif;cursor:pointer;transition:transform .2s, border-color .2s;}
+.btn:active{transform:scale(0.97);}
+.btn:disabled{opacity:.55;cursor:wait;}
+.btn-primary{background:var(--accent);color:#1A1206;}
+.btn-ghost{background:transparent;color:var(--text-primary);border-color:var(--border-strong);}
+.btn-ghost:hover{border-color:var(--accent);}
+.btn-danger{background:transparent;color:var(--bad);border-color:var(--border-strong);}
+.btn-small{min-height:44px;padding:0 18px;font-size:0.85rem;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;}
+.login{margin-top:12vh;}
+.login h1{font-size:1.8rem;margin-bottom:6px;}
+.login p{margin-bottom:22px;}
+label{display:block;font-weight:600;font-size:0.88rem;margin:16px 0 6px;}
+input[type=text],input[type=email],input[type=password],input[type=number],select{
+  width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--border-strong);
+  background:var(--bg);color:var(--text-primary);font:500 1rem 'Manrope',sans-serif;}
+.msg{min-height:1.4em;margin-top:14px;font-size:0.88rem;color:var(--bad);}
+
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;}
+.toolbar h2{font-size:1.5rem;}
+.list{display:grid;gap:12px;}
+.item{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;}
+.item-top{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;}
+.thumb{width:76px;height:76px;border-radius:12px;object-fit:cover;background:var(--bg-secondary);}
+.item-name{font-weight:700;overflow-wrap:anywhere;}
+.item-meta{font-size:0.85rem;color:var(--text-secondary);}
+.item-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.item.sold .thumb{opacity:.45;}
+.status{border-color:var(--border-strong);color:var(--ok);}
+.status.off{color:var(--text-tertiary);}
+.empty{text-align:center;padding:36px 18px;border:1px dashed var(--border-strong);border-radius:16px;}
+.empty p{margin-bottom:16px;}
+
+.form-card h2{font-size:1.5rem;margin-bottom:4px;}
+.preview{width:100%;max-height:300px;object-fit:cover;border-radius:12px;margin-top:8px;background:var(--bg-secondary);}
+.check{display:flex;align-items:center;gap:12px;margin-top:18px;font-weight:600;min-height:48px;}
+.check input{width:22px;height:22px;accent-color:var(--accent);}
+.form-actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;}
+.form-actions .btn{flex:1;}
+.hint{font-size:0.8rem;color:var(--text-tertiary);margin-top:6px;}
+
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:92vw;background:var(--text-primary);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;font-size:0.9rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;}
+#toast.show{opacity:1;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">Prettyp's Crochet<small>Shop admin</small></div>
+    <button id="signOut" class="btn btn-ghost btn-small hidden" type="button">Sign out</button>
+  </header>
+
+  <!-- Login -->
+  <section id="viewLogin" class="login hidden">
+    <div class="card">
+      <h1>Sign in</h1>
+      <p>Use the admin email and password to manage the shop.</p>
+      <form id="loginForm" novalidate>
+        <label for="email">Email</label>
+        <input id="email" type="email" autocomplete="email" required>
+        <label for="password">Password</label>
+        <input id="password" type="password" autocomplete="current-password" required>
+        <p id="loginMsg" class="msg" role="alert"></p>
+        <button class="btn btn-primary" style="width:100%;margin-top:6px" type="submit" id="loginBtn">Sign in</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Signed in but not an admin -->
+  <section id="viewDenied" class="login hidden">
+    <div class="card">
+      <h1>No admin access</h1>
+      <p>This account is signed in but isn't an admin. Sign out and use the admin account.</p>
+      <button id="deniedOut" class="btn btn-primary" type="button">Sign out</button>
+    </div>
+  </section>
+
+  <!-- Product list -->
+  <section id="viewList" class="hidden">
+    <div class="toolbar">
+      <h2>Products</h2>
+      <button id="addBtn" class="btn btn-primary btn-small" type="button">Add product</button>
+    </div>
+    <div id="list" class="list"></div>
+  </section>
+
+  <!-- Add / edit form -->
+  <section id="viewForm" class="hidden">
+    <form id="productForm" class="card form-card" novalidate>
+      <h2 id="formTitle">Add product</h2>
+      <label for="photo">Photo</label>
+      <input id="photo" type="file" accept="image/*">
+      <img id="preview" class="preview hidden" alt="Photo preview">
+      <p class="hint">Photos are resized automatically before upload.</p>
+
+      <label for="name">Name</label>
+      <input id="name" type="text" maxlength="80" autocomplete="off">
+
+      <label for="price">Price (₦)</label>
+      <input id="price" type="number" inputmode="numeric" min="0" step="1">
+
+      <label for="category">Category</label>
+      <select id="category"></select>
+
+      <label class="check"><input id="avail" type="checkbox" checked> Available to order</label>
+
+      <p id="formMsg" class="msg" role="alert"></p>
+      <div class="form-actions">
+        <button id="cancelBtn" class="btn btn-ghost" type="button">Cancel</button>
+        <button id="saveBtn" class="btn btn-primary" type="submit">Save product</button>
+      </div>
+    </form>
+  </section>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const SUPABASE_URL = 'https://ifuvrssvjcumryoorpbq.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_h-s4i2u9c9Ju7Pr9RGoGgA_f13SXtxz'; // publishable key: safe in browser code
+const BUCKET = 'product-images';
+const CATEGORIES = ['Wearables', 'Decor', 'Accessories'];
+
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+let products = [];
+let editing = null;
+
+// Match the main site's saved theme
+try { const t = localStorage.getItem('prettyps-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+
+function show(view) {
+  ['Login', 'Denied', 'List', 'Form'].forEach(v => $('view' + v).classList.toggle('hidden', v !== view));
+  $('signOut').classList.toggle('hidden', view === 'Login');
+}
+let toastTimer;
+function toast(text) {
+  const t = $('toast'); t.textContent = text; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+}
+const naira = n => '₦' + Number(n).toLocaleString('en-NG');
+
+// ---------- Auth ----------
+async function enter() {
+  const { data, error } = await sb.rpc('is_admin');
+  if (error || data !== true) { show('Denied'); return; }
+  show('List');
+  await loadProducts();
+}
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = $('loginMsg'); msg.textContent = '';
+  const email = $('email').value.trim(), password = $('password').value;
+  if (!email || !password) { msg.textContent = 'Enter your email and password.'; return; }
+  $('loginBtn').disabled = true;
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  $('loginBtn').disabled = false;
+  if (error) { msg.textContent = 'Email or password is incorrect.'; return; }
+  $('password').value = '';
+  enter();
+});
+async function signOut() { await sb.auth.signOut(); products = []; show('Login'); }
+$('signOut').addEventListener('click', signOut);
+$('deniedOut').addEventListener('click', signOut);
+
+// ---------- Products list ----------
+async function loadProducts() {
+  const { data, error } = await sb.from('products').select('*').order('created_at', { ascending: false });
+  if (error) { toast('Could not load products. Check your connection and try again.'); return; }
+  products = data; renderList();
+}
+function renderList() {
+  const list = $('list'); list.replaceChildren();
+  if (!products.length) {
+    const box = document.createElement('div'); box.className = 'empty';
+    const p = document.createElement('p'); p.textContent = 'No products yet. Add your first piece to start the shop.';
+    const b = document.createElement('button'); b.className = 'btn btn-primary'; b.type = 'button'; b.textContent = 'Add product';
+    b.addEventListener('click', () => openForm());
+    box.append(p, b); list.append(box); return;
+  }
+  products.forEach(p => {
+    const item = document.createElement('div'); item.className = 'item' + (p.is_available ? '' : ' sold');
+    const top = document.createElement('div'); top.className = 'item-top';
+    const img = document.createElement('img'); img.className = 'thumb'; img.alt = ''; img.loading = 'lazy';
+    if (p.image_url) img.src = p.image_url;
+    const info = document.createElement('div');
+    const name = document.createElement('div'); name.className = 'item-name'; name.textContent = p.name;
+    const meta = document.createElement('div'); meta.className = 'item-meta'; meta.textContent = naira(p.price) + ' - ' + p.category;
+    info.append(name, meta); top.append(img, info);
+
+    const actions = document.createElement('div'); actions.className = 'item-actions';
+    const tog = document.createElement('button'); tog.type = 'button';
+    tog.className = 'btn btn-ghost btn-small status' + (p.is_available ? '' : ' off');
+    tog.textContent = p.is_available ? 'Available' : 'Sold out';
+    tog.setAttribute('aria-label', (p.is_available ? 'Mark sold out: ' : 'Mark available: ') + p.name);
+    tog.addEventListener('click', () => toggleAvailable(p, tog));
+    const edit = document.createElement('button'); edit.type = 'button'; edit.className = 'btn btn-ghost btn-small'; edit.textContent = 'Edit';
+    edit.addEventListener('click', () => openForm(p));
+    const del = document.createElement('button'); del.type = 'button'; del.className = 'btn btn-danger btn-small'; del.textContent = 'Delete';
+    del.addEventListener('click', () => deleteProduct(p));
+    actions.append(tog, edit, del);
+    item.append(top, actions); list.append(item);
+  });
+}
+async function toggleAvailable(p, btn) {
+  btn.disabled = true;
+  const next = !p.is_available;
+  const { error } = await sb.from('products').update({ is_available: next }).eq('id', p.id);
+  if (error) { btn.disabled = false; toast('Could not update. Try again.'); return; }
+  p.is_available = next; renderList();
+  toast(next ? p.name + ' is available' : p.name + ' is sold out');
+}
+const pathFromUrl = url => (url && url.split('/' + BUCKET + '/')[1]) || null;
+async function deleteProduct(p) {
+  if (!confirm('Delete "' + p.name + '"? This cannot be undone.')) return;
+  const { error } = await sb.from('products').delete().eq('id', p.id);
+  if (error) { toast('Could not delete. Try again.'); return; }
+  const path = pathFromUrl(p.image_url);
+  if (path) await sb.storage.from(BUCKET).remove([path]);
+  products = products.filter(x => x.id !== p.id); renderList(); toast('Product deleted');
+}
+
+// ---------- Add / edit form ----------
+CATEGORIES.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = c; $('category').append(o); });
+function openForm(p) {
+  editing = p || null;
+  $('formTitle').textContent = p ? 'Edit product' : 'Add product';
+  $('name').value = p ? p.name : ''; $('price').value = p ? p.price : '';
+  $('category').value = p ? p.category : CATEGORIES[0];
+  $('avail').checked = p ? p.is_available : true;
+  $('photo').value = ''; $('formMsg').textContent = '';
+  const pv = $('preview');
+  if (p && p.image_url) { pv.src = p.image_url; pv.classList.remove('hidden'); } else { pv.removeAttribute('src'); pv.classList.add('hidden'); }
+  show('Form'); window.scrollTo(0, 0);
+}
+$('addBtn').addEventListener('click', () => openForm());
+$('cancelBtn').addEventListener('click', () => show('List'));
+$('photo').addEventListener('change', () => {
+  const f = $('photo').files[0]; if (!f) return;
+  $('preview').src = URL.createObjectURL(f); $('preview').classList.remove('hidden');
+});
+
+async function compress(file) {
+  const bmp = await createImageBitmap(file);
+  const scale = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas');
+  c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  return new Promise((res, rej) => c.toBlob(b => b ? res(b) : rej(new Error('compress')), 'image/jpeg', 0.82));
+}
+
+$('productForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = $('formMsg'); msg.textContent = '';
+  const name = $('name').value.trim(), price = Number($('price').value);
+  const category = $('category').value, is_available = $('avail').checked;
+  const file = $('photo').files[0];
+  if (!name) { msg.textContent = 'Enter a product name.'; return; }
+  if ($('price').value === '' || !Number.isInteger(price) || price < 0) { msg.textContent = 'Enter the price in whole naira, like 8500.'; return; }
+  if (!editing && !file) { msg.textContent = 'Add a photo of the piece.'; return; }
+
+  $('saveBtn').disabled = true; $('saveBtn').textContent = 'Saving...';
+  try {
+    let image_url = editing ? editing.image_url : null, oldPath = null;
+    if (file) {
+      const blob = await compress(file);
+      const path = crypto.randomUUID() + '.jpg';
+      const up = await sb.storage.from(BUCKET).upload(path, blob, { contentType: 'image/jpeg', cacheControl: '31536000' });
+      if (up.error) throw up.error;
+      image_url = sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+      if (editing) oldPath = pathFromUrl(editing.image_url);
+    }
+    const row = { name, price, category, is_available, image_url };
+    const res = editing ? await sb.from('products').update(row).eq('id', editing.id) : await sb.from('products').insert(row);
+    if (res.error) throw res.error;
+    if (oldPath) await sb.storage.from(BUCKET).remove([oldPath]);
+    await loadProducts(); show('List'); toast('Product saved');
+  } catch (err) {
+    console.error(err);
+    msg.textContent = 'Could not save. Check your connection and try again.';
+  }
+  $('saveBtn').disabled = false; $('saveBtn').textContent = 'Save product';
+});
+
+// ---------- Start ----------
+(async () => {
+  const { data: { session } } = await sb.auth.getSession();
+  if (session) enter(); else show('Login');
+})();
+</script>
+</body>
+</html>
