@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop | Prettyp's Crochet — Handcrafted in Lagos</title>
+<meta name="description" content="Browse ready-made crochet wearables, decor and accessories from Prettyp's Crochet in Lagos. Add to your cart and order on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&family=Alex+Brush&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5EDE1; --bg-secondary:#EEE3D2; --surface:#FFFFFF;
+  --text-primary:#1D1815; --text-secondary:#5C5148; --text-tertiary:#8A7E72;
+  --border:rgba(29,24,21,0.12); --border-strong:rgba(29,24,21,0.25);
+  --accent:#B8863C; --accent-soft:rgba(184,134,60,0.15); --nav-bg:rgba(245,237,225,0.92);
+}
+[data-theme="dark"]{
+  --bg:#0A0A0A; --bg-secondary:#141110; --surface:#1D1815;
+  --text-primary:#F5EDE1; --text-secondary:#B8ACA0; --text-tertiary:#8A7E72;
+  --border:rgba(245,237,225,0.1); --border-strong:rgba(245,237,225,0.2);
+  --accent:#D4A048; --accent-soft:rgba(212,160,72,0.15); --nav-bg:rgba(10,10,10,0.9);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{overflow-x:hidden;width:100%;}
+body{background:var(--bg);color:var(--text-primary);font-family:'Manrope',sans-serif;line-height:1.5;}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:500;line-height:1.15;}
+p{color:var(--text-secondary);}
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
+.container{max-width:1100px;margin:0 auto;padding:0 18px;}
+.hidden{display:none !important;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+
+nav{position:sticky;top:0;z-index:40;background:var(--nav-bg);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px;}
+.logo{font-family:'Alex Brush',cursive;font-size:1.5rem;color:var(--accent);line-height:1;}
+.nav-right{display:flex;align-items:center;gap:10px;}
+.back{font-size:0.85rem;font-weight:600;color:var(--text-secondary);min-height:44px;display:flex;align-items:center;padding:0 6px;}
+.back:hover{color:var(--accent);}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:1px solid transparent;font:700 0.9rem 'Manrope',sans-serif;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;}
+.btn:active{transform:scale(0.97);}
+.btn:disabled{opacity:.5;cursor:not-allowed;}
+.btn-primary{background:var(--accent);color:#1A1206;}
+.btn-primary:not(:disabled):hover{box-shadow:0 8px 20px var(--accent-soft);}
+.btn-ghost{background:transparent;color:var(--text-primary);border-color:var(--border-strong);}
+.btn-ghost:hover{border-color:var(--accent);}
+.btn-small{min-height:44px;padding:0 18px;font-size:0.85rem;}
+.cart-btn .count{background:var(--accent);color:#1A1206;min-width:22px;height:22px;border-radius:999px;font-size:0.75rem;display:inline-flex;align-items:center;justify-content:center;padding:0 6px;}
+
+.intro{padding:36px 0 8px;}
+.intro h1{font-size:clamp(2rem,6vw,3rem);margin-bottom:8px;}
+.intro p{max-width:520px;}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px;scrollbar-width:none;}
+.filters::-webkit-scrollbar{display:none;}
+.pill{flex:0 0 auto;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--border-strong);background:transparent;color:var(--text-primary);font:600 0.88rem 'Manrope',sans-serif;cursor:pointer;}
+.pill[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#1A1206;}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;padding:18px 0 80px;}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:20px;}}
+@media(min-width:980px){.grid{grid-template-columns:repeat(4,1fr);}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;}
+.card-img{aspect-ratio:4/5;width:100%;object-fit:cover;background:var(--bg-secondary);}
+.card-img-wrap{position:relative;}
+.badge{position:absolute;top:10px;left:10px;background:var(--text-primary);color:var(--bg);font-size:0.75rem;font-weight:700;padding:4px 12px;border-radius:999px;}
+.card.sold .card-img{opacity:.45;}
+.card-body{padding:14px;display:flex;flex-direction:column;gap:4px;flex:1;}
+.card-cat{font-size:0.78rem;color:var(--text-tertiary);}
+.card-name{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:500;line-height:1.25;overflow-wrap:anywhere;}
+.card-price{font-weight:800;color:var(--accent);margin:2px 0 10px;}
+.card-body .btn{margin-top:auto;width:100%;min-height:46px;padding:0 12px;font-size:0.85rem;}
+.state{text-align:center;padding:60px 18px 100px;grid-column:1/-1;}
+.state p{margin:8px 0 18px;}
+
+/* Cart drawer */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s;}
+.overlay.open{opacity:1;pointer-events:auto;}
+.drawer{position:fixed;z-index:70;background:var(--surface);color:var(--text-primary);display:flex;flex-direction:column;
+  left:0;right:0;bottom:0;max-height:88vh;border-radius:20px 20px 0 0;transform:translateY(105%);transition:transform .3s ease;}
+.drawer.open{transform:translateY(0);}
+@media(min-width:700px){.drawer{left:auto;top:0;width:420px;max-height:none;border-radius:0;transform:translateX(105%);}.drawer.open{transform:translateX(0);}}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--border);}
+.drawer-head h2{font-size:1.4rem;}
+.drawer-body{overflow-y:auto;padding:8px 20px;flex:1;}
+.line{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--border);}
+.line img{width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--bg-secondary);}
+.line-name{font-weight:700;font-size:0.92rem;overflow-wrap:anywhere;}
+.line-price{font-size:0.85rem;color:var(--text-secondary);}
+.line-controls{display:flex;align-items:center;gap:6px;margin-top:8px;flex-wrap:wrap;}
+.qty-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--border-strong);background:transparent;color:var(--text-primary);font-size:1.2rem;cursor:pointer;}
+.qty-btn:hover{border-color:var(--accent);}
+.qty{min-width:28px;text-align:center;font-weight:700;}
+.remove{margin-left:auto;background:none;border:none;color:var(--text-tertiary);font:600 0.82rem 'Manrope',sans-serif;min-height:44px;padding:0 8px;cursor:pointer;text-decoration:underline;}
+.drawer-foot{padding:16px 20px 22px;border-top:1px solid var(--border);}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem;margin-bottom:12px;}
+.drawer-foot label{display:block;font-weight:600;font-size:0.85rem;margin-bottom:6px;}
+.drawer-foot input{width:100%;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--border-strong);background:var(--bg);color:var(--text-primary);font:500 1rem 'Manrope',sans-serif;margin-bottom:12px;}
+.note{font-size:0.78rem;color:var(--text-tertiary);margin-top:10px;text-align:center;}
+.cart-empty{text-align:center;padding:40px 10px;}
+
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:92vw;background:var(--text-primary);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;font-size:0.88rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:90;text-align:center;}
+#toast.show{opacity:1;}
+@media(prefers-reduced-motion:reduce){.drawer,.overlay{transition:none;}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="container nav-inner">
+    <a class="logo" href="index.html" aria-label="Prettyp's Crochet home">Prettyp's Crochet</a>
+    <div class="nav-right">
+      <a class="back" href="index.html">Home</a>
+      <button id="cartBtn" class="btn btn-ghost btn-small cart-btn" type="button" aria-label="Open cart">Cart <span id="cartCount" class="count">0</span></button>
+    </div>
+  </div>
+</nav>
+
+<main class="container">
+  <div class="intro">
+    <h1>The shop</h1>
+    <p>Ready-made pieces, handcrafted in Lagos. Add what you like to your cart and send your order on WhatsApp. We'll confirm details and payment there.</p>
+  </div>
+  <div id="filters" class="filters" role="group" aria-label="Filter by category"></div>
+  <div id="grid" class="grid" aria-live="polite">
+    <div class="state"><p>Loading the collection...</p></div>
+  </div>
+</main>
+
+<div id="overlay" class="overlay"></div>
+<aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <h2 id="drawerTitle">Your cart</h2>
+    <button id="closeCart" class="btn btn-ghost btn-small" type="button">Close</button>
+  </div>
+  <div id="cartBody" class="drawer-body"></div>
+  <div id="cartFoot" class="drawer-foot hidden">
+    <div class="total"><span>Total</span><span id="cartTotal">₦0</span></div>
+    <label for="buyerName">Your name (optional)</label>
+    <input id="buyerName" type="text" autocomplete="name" maxlength="60">
+    <button id="checkoutBtn" class="btn btn-primary" style="width:100%" type="button">Send order on WhatsApp</button>
+    <p class="note">No payment happens here. We'll confirm availability, delivery fee and payment on WhatsApp.</p>
+  </div>
+</aside>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const SUPABASE_URL = 'https://ifuvrssvjcumryoorpbq.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_h-s4i2u9c9Ju7Pr9RGoGgA_f13SXtxz'; // publishable key: safe in browser code
+const WHATSAPP = '2348035590221';
+const CART_KEY = 'prettyps-cart';
+const MAX_QTY = 10;
+
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+const naira = n => '₦' + Number(n).toLocaleString('en-NG');
+
+try { const t = localStorage.getItem('prettyps-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+
+let products = [];
+let activeCat = 'All';
+
+// ---------- Cart storage: { productId: quantity } ----------
+function loadCart() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CART_KEY)) || {};
+    const clean = {};
+    Object.keys(raw).forEach(id => { const q = parseInt(raw[id], 10); if (q > 0) clean[id] = Math.min(q, MAX_QTY); });
+    return clean;
+  } catch (e) { return {}; }
+}
+let cart = loadCart();
+function saveCart() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} }
+const byId = id => products.find(p => p.id === id);
+
+let toastTimer;
+function toast(text) {
+  const t = $('toast'); t.textContent = text; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ---------- Load products ----------
+async function loadProducts() {
+  const { data, error } = await sb.from('products').select('*').order('created_at', { ascending: false });
+  if (error) {
+    console.error(error);
+    renderState('The shop could not load right now.', 'Check your connection and try again.', 'Try again', loadProducts);
+    return;
+  }
+  products = data;
+  // Drop cart items that were deleted or sold out since the visitor last came
+  let removed = false;
+  Object.keys(cart).forEach(id => { const p = byId(id); if (!p || !p.is_available) { delete cart[id]; removed = true; } });
+  if (removed) { saveCart(); toast('Some items in your cart are no longer available and were removed.'); }
+  renderFilters(); renderGrid(); renderCart();
+}
+function renderState(title, text, btnText, onClick) {
+  const g = $('grid'); g.replaceChildren();
+  const box = document.createElement('div'); box.className = 'state';
+  const h = document.createElement('h3'); h.textContent = title;
+  const p = document.createElement('p'); p.textContent = text;
+  box.append(h, p);
+  if (btnText) {
+    const b = document.createElement('button'); b.className = 'btn btn-primary'; b.type = 'button'; b.textContent = btnText;
+    b.addEventListener('click', onClick); box.append(b);
+  }
+  g.append(box);
+}
+
+// ---------- Filters + grid ----------
+function renderFilters() {
+  const f = $('filters'); f.replaceChildren();
+  const cats = ['All', ...new Set(products.map(p => p.category))];
+  if (cats.length <= 2) { return; } // one category or none: filters add nothing
+  cats.forEach(c => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pill'; b.textContent = c;
+    b.setAttribute('aria-pressed', c === activeCat ? 'true' : 'false');
+    b.addEventListener('click', () => { activeCat = c; renderFilters(); renderGrid(); });
+    f.append(b);
+  });
+}
+function renderGrid() {
+  const g = $('grid'); g.replaceChildren();
+  const shown = products.filter(p => activeCat === 'All' || p.category === activeCat);
+  if (!products.length) {
+    const box = document.createElement('div'); box.className = 'state';
+    const h = document.createElement('h3'); h.textContent = 'New pieces are on the way';
+    const p = document.createElement('p'); p.textContent = 'Nothing is listed yet. You can still order a custom piece on WhatsApp.';
+    const a = document.createElement('a'); a.className = 'btn btn-primary';
+    a.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent("Hi Prettyp's Crochet, I'd like a custom piece."); a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Message us on WhatsApp';
+    box.append(h, p, a); g.append(box); return;
+  }
+  shown.forEach(p => {
+    const card = document.createElement('article'); card.className = 'card' + (p.is_available ? '' : ' sold');
+    const wrap = document.createElement('div'); wrap.className = 'card-img-wrap';
+    const img = document.createElement('img'); img.className = 'card-img'; img.alt = p.name; img.loading = 'lazy';
+    if (p.image_url) img.src = p.image_url;
+    wrap.append(img);
+    if (!p.is_available) { const bd = document.createElement('span'); bd.className = 'badge'; bd.textContent = 'Sold out'; wrap.append(bd); }
+    const body = document.createElement('div'); body.className = 'card-body';
+    const cat = document.createElement('div'); cat.className = 'card-cat'; cat.textContent = p.category;
+    const name = document.createElement('h3'); name.className = 'card-name'; name.textContent = p.name;
+    const price = document.createElement('div'); price.className = 'card-price'; price.textContent = naira(p.price);
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn btn-primary';
+    if (p.is_available) { btn.textContent = cart[p.id] ? 'Add another' : 'Add to cart'; btn.addEventListener('click', () => addToCart(p)); }
+    else { btn.textContent = 'Sold out'; btn.disabled = true; btn.classList.replace('btn-primary', 'btn-ghost'); }
+    body.append(cat, name, price, btn); card.append(wrap, body); g.append(card);
+  });
+}
+
+// ---------- Cart actions ----------
+function addToCart(p) {
+  const q = cart[p.id] || 0;
+  if (q >= MAX_QTY) { toast('You can order up to ' + MAX_QTY + ' of one piece. Message us for bigger orders.'); return; }
+  cart[p.id] = q + 1; saveCart(); renderCart(); renderGrid();
+  toast(p.name + ' added to your cart');
+}
+function setQty(id, q) {
+  if (q <= 0) delete cart[id]; else cart[id] = Math.min(q, MAX_QTY);
+  saveCart(); renderCart(); renderGrid();
+}
+function cartLines() {
+  return Object.keys(cart).map(id => ({ p: byId(id), qty: cart[id] })).filter(l => l.p);
+}
+function renderCart() {
+  const lines = cartLines();
+  const count = lines.reduce((s, l) => s + l.qty, 0);
+  const total = lines.reduce((s, l) => s + l.qty * l.p.price, 0);
+  $('cartCount').textContent = count;
+  $('cartBtn').setAttribute('aria-label', 'Open cart, ' + count + ' items');
+  $('cartTotal').textContent = naira(total);
+  $('cartFoot').classList.toggle('hidden', !lines.length);
+  const body = $('cartBody'); body.replaceChildren();
+  if (!lines.length) {
+    const e = document.createElement('div'); e.className = 'cart-empty';
+    const p = document.createElement('p'); p.textContent = 'Your cart is empty. Pick a piece you like and it will show up here.';
+    e.append(p); body.append(e); return;
+  }
+  lines.forEach(({ p, qty }) => {
+    const row = document.createElement('div'); row.className = 'line';
+    const img = document.createElement('img'); img.alt = ''; if (p.image_url) img.src = p.image_url;
+    const info = document.createElement('div');
+    const n = document.createElement('div'); n.className = 'line-name'; n.textContent = p.name;
+    const pr = document.createElement('div'); pr.className = 'line-price'; pr.textContent = naira(p.price) + ' each - ' + naira(p.price * qty);
+    const ctl = document.createElement('div'); ctl.className = 'line-controls';
+    const minus = document.createElement('button'); minus.type = 'button'; minus.className = 'qty-btn'; minus.textContent = '−'; minus.setAttribute('aria-label', 'Remove one ' + p.name);
+    minus.addEventListener('click', () => setQty(p.id, qty - 1));
+    const q = document.createElement('span'); q.className = 'qty'; q.textContent = qty;
+    const plus = document.createElement('button'); plus.type = 'button'; plus.className = 'qty-btn'; plus.textContent = '+'; plus.setAttribute('aria-label', 'Add one ' + p.name);
+    plus.addEventListener('click', () => setQty(p.id, qty + 1));
+    const rm = document.createElement('button'); rm.type = 'button'; rm.className = 'remove'; rm.textContent = 'Remove';
+    rm.addEventListener('click', () => setQty(p.id, 0));
+    ctl.append(minus, q, plus, rm); info.append(n, pr, ctl); row.append(img, info); body.append(row);
+  });
+}
+
+// ---------- Drawer ----------
+function openCart() { $('overlay').classList.add('open'); $('drawer').classList.add('open'); $('drawer').setAttribute('aria-hidden', 'false'); $('closeCart').focus(); }
+function closeCart() { $('overlay').classList.remove('open'); $('drawer').classList.remove('open'); $('drawer').setAttribute('aria-hidden', 'true'); $('cartBtn').focus(); }
+$('cartBtn').addEventListener('click', openCart);
+$('closeCart').addEventListener('click', closeCart);
+$('overlay').addEventListener('click', closeCart);
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('drawer').classList.contains('open')) closeCart(); });
+
+// ---------- Checkout: open WhatsApp with the order written out ----------
+$('checkoutBtn').addEventListener('click', () => {
+  const lines = cartLines();
+  if (!lines.length) return;
+  const total = lines.reduce((s, l) => s + l.qty * l.p.price, 0);
+  const name = $('buyerName').value.trim();
+  let msg = "Hi Prettyp's Crochet, I'd like to order:\n\n";
+  lines.forEach((l, i) => { msg += (i + 1) + '. ' + l.p.name + ' x' + l.qty + ' - ' + naira(l.p.price * l.qty) + '\n'; });
+  msg += '\nTotal: ' + naira(total) + '\n';
+  if (name) msg += '\nName: ' + name + '\n';
+  msg += '\nPlease confirm availability, delivery fee and how to pay. Thank you!';
+  window.open('https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+});
+
+renderCart();
+loadProducts();
+</script>
+</body>
+</html>
