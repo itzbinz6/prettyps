@@ -203,7 +203,7 @@ $('deniedOut').addEventListener('click', signOut);
 // ---------- Products list ----------
 async function loadProducts() {
   const { data, error } = await sb.from('products').select('*').order('created_at', { ascending: false });
-  if (error) { toast('Could not load products. Check your connection and try again.'); return; }
+  if (error) { console.error(error); toast('Load failed: ' + error.message); return; }
   products = data; renderList();
 }
 function renderList() {
