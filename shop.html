@@ -44,6 +44,9 @@ nav{position:sticky;top:0;z-index:40;padding:14px 0;background:var(--nav-bg);bac
 .nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--accent);transition:width .3s;}
 .nav-links a:hover::after,.nav-links a.active::after{width:100%;}
 .nav-links a.active{color:var(--accent);}
+.nav-links a.nav-cta{background:var(--accent);color:#1A1206 !important;padding:9px 20px;border-radius:999px;font-weight:700;transition:transform .2s,box-shadow .2s;}
+.nav-links a.nav-cta::after{display:none;}
+.nav-links a.nav-cta:hover{transform:translateY(-1px);box-shadow:0 6px 16px var(--accent-soft);}
 .nav-actions{display:flex;align-items:center;gap:14px;}
 .theme-toggle{width:36px;height:36px;border-radius:50%;border:1px solid var(--border-strong);background:transparent;color:var(--text-primary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:0.85rem;transition:border-color .2s,transform .2s;}
 .theme-toggle:hover{border-color:var(--accent);transform:scale(1.05);}
@@ -56,6 +59,7 @@ nav{position:sticky;top:0;z-index:40;padding:14px 0;background:var(--nav-bg);bac
 .mobile-menu.open{max-height:420px;box-shadow:0 16px 32px rgba(0,0,0,0.15);border-bottom:1px solid var(--border);}
 .mobile-menu a{display:flex;align-items:center;padding:16px 24px;font-family:'Fraunces',serif;font-style:italic;font-size:1.05rem;color:var(--text-primary);border-bottom:1px solid var(--border);min-height:44px;}
 .mobile-menu a:last-child{border-bottom:none;}
+.mobile-menu a.mobile-cta{background:var(--accent);color:#1A1206;font-family:'Manrope',sans-serif;font-style:normal;font-weight:700;justify-content:center;margin:12px 16px 16px;border-radius:999px;border-bottom:none;}
 @media(max-width:900px){.nav-links{display:none;}.hamburger{display:flex;}}
 @media(max-width:600px){
   nav{padding:11px 0;}
@@ -136,7 +140,7 @@ nav{position:sticky;top:0;z-index:40;padding:14px 0;background:var(--nav-bg);bac
 .drawer-body textarea{padding:12px 14px;min-height:84px;resize:vertical;}
 .tabs{display:flex;gap:8px;margin:14px 0 4px;}
 .msg{min-height:1.4em;margin-top:12px;font-size:0.85rem;color:var(--bad);}
-.acct-email{font-size:0.88rem;color:var(--text-secondary);margin-top:14px;overflow-wrap:anywhere;}
+.acct-email{font-family:'Fraunces',serif;font-size:1.3rem;color:var(--text-primary);margin-top:14px;overflow-wrap:anywhere;}
 .acct-actions{display:grid;gap:10px;margin:14px 0 22px;}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:92vw;background:var(--text-primary);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:600;font-size:0.88rem;opacity:0;pointer-events:none;transition:opacity .25s;z-index:90;text-align:center;}
 #toast.show{opacity:1;}
@@ -151,11 +155,11 @@ nav{position:sticky;top:0;z-index:40;padding:14px 0;background:var(--nav-bg);bac
       <span class="logo-tagline">Hooked on beauty, stitched with love</span>
     </a>
     <ul class="nav-links">
+      <li><a href="/">Home</a></li>
       <li><a href="/#about">About</a></li>
       <li><a href="/#craft">Craft</a></li>
-      <li><a href="/shop" class="active">Shop</a></li>
-      <li><a href="/#custom">Custom Orders</a></li>
       <li><a href="/#contact">Contact</a></li>
+      <li><a href="/shop" class="nav-cta">Shop now</a></li>
     </ul>
     <div class="nav-actions">
       <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode"><svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><line x1="12" y1="2" x2="12" y2="4"></line><line x1="12" y1="20" x2="12" y2="22"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="2" y1="12" x2="4" y2="12"></line><line x1="20" y1="12" x2="22" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg><svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button>
@@ -164,11 +168,11 @@ nav{position:sticky;top:0;z-index:40;padding:14px 0;background:var(--nav-bg);bac
       <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
     <div class="mobile-menu" id="mobileMenu">
+      <a href="/">Home</a>
       <a href="/#about">About</a>
       <a href="/#craft">Craft</a>
-      <a href="/shop">Shop</a>
-      <a href="/#custom">Custom Orders</a>
       <a href="/#contact">Contact</a>
+      <a href="/shop" class="mobile-cta">Shop now</a>
     </div>
   </div>
 </nav>
@@ -453,6 +457,8 @@ function setMode(m) {
 $('tabIn').addEventListener('click', () => setMode('in'));
 $('tabUp').addEventListener('click', () => setMode('up'));
 
+function displayName() { return (profile && profile.full_name) || (user && user.user_metadata && user.user_metadata.full_name) || (user && user.email) || ''; }
+
 function renderAcct() {
   $('acctOut').classList.toggle('hidden', !!user);
   $('acctIn').classList.toggle('hidden', !user);
@@ -460,7 +466,7 @@ function renderAcct() {
   $('acctBtn').setAttribute('aria-label', user ? 'Your account, signed in' : 'Sign in or create an account');
   $('acctBtn').classList.toggle('on', !!user);
   if (user) {
-    $('acctEmail').textContent = user.email;
+    $('acctEmail').textContent = displayName();
     $('pName').value = (profile && profile.full_name) || ''; $('pPhone').value = (profile && profile.phone) || ''; $('pAddr').value = (profile && profile.address) || '';
     if (!$('buyerName').value && profile && profile.full_name) $('buyerName').value = profile.full_name;
   }
@@ -537,7 +543,7 @@ $('profForm').addEventListener('submit', async e => {
   const { error } = await sb.from('profiles').upsert(row);
   $('profBtn').disabled = false;
   if (error) { console.error(error); msg.textContent = 'Could not save. Try again.'; return; }
-  profile = row; if (row.full_name) $('buyerName').value = row.full_name;
+  profile = row; $('acctEmail').textContent = displayName(); if (row.full_name) $('buyerName').value = row.full_name;
   toast('Details saved');
 });
 
